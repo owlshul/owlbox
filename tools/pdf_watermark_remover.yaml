@@ -1,0 +1,48 @@
+id: pdf-watermark-remover
+name: PDF Watermark Remover & Merger
+category: PDF & Docs
+description: Remove tagged watermark artifacts (2026-27 NCERT) and legacy shared XObjects from PDFs, and optionally merge a chapter folder into a single bookmarked PDF.
+python: python3
+script: ~/Downloads/Code Projects/pdf-watermark-remover/remove_watermark.py
+mode: stream
+options:
+  - id: inputs
+    label: Input PDF(s) or Chapter Folder
+    type: path
+    positional: true
+    required: true
+    allow_multiple: true
+    placeholder: "/path/to/book_folder or /path/to/file.pdf"
+    help: Pass one folder of chapter PDFs (NCERT *ps.pdf sorted first) or one/more PDF files.
+  - id: output
+    label: Output PDF Path
+    type: path
+    flag: -o
+    placeholder: "(default: <name>_clean.pdf or <dir>/<dir>_merged_clean.pdf)"
+  - id: title
+    label: PDF Title Metadata
+    type: str
+    flag: --title
+    placeholder: "e.g. Themes in Indian History - Part II"
+  - id: author
+    label: PDF Author Metadata
+    type: str
+    flag: --author
+    placeholder: "e.g. NCERT"
+  - id: no_bookmarks
+    label: Disable Outline Bookmarks
+    type: bool
+    flag: --no-bookmarks
+    default: false
+  - id: strip_annots
+    label: Clear /Annots Arrays
+    type: bool
+    flag: --strip-annots
+    default: false
+    help: Useful if watermarks are embedded as PDF annotations.
+  - id: force_legacy
+    label: Force Legacy >80% XObject Scan
+    type: bool
+    flag: --force-legacy
+    default: false
+    help: Run the shared-XObject ID heuristic even when watermark artifacts were found.

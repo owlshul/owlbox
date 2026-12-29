@@ -1,0 +1,60 @@
+id: yt-lecture-notes
+name: Lecture Notes Extractor
+category: Media & Lectures
+description: Extract completed smartboard/slide screenshots from local or YouTube lecture videos into PDF, PPTX, and PNGs (with teacher-body separation).
+python: ~/Downloads/Code Projects/yt-lecture-notes/.venv/bin/python3
+script: ~/Downloads/Code Projects/yt-lecture-notes/yt_lecture_notes.py
+mode: stream
+options:
+  - id: source
+    label: Video File or YouTube URL
+    type: file
+    positional: true
+    placeholder: "/path/to/lecture.mkv or https://youtube.com/watch?v=..."
+    help: Leave blank if using --repack below.
+  - id: output_dir
+    label: Output Folder
+    type: dir
+    flag: -o
+    placeholder: "(default: alongside video file)"
+  - id: formats
+    label: Output Formats
+    type: multiselect
+    flag: --formats
+    choices: ["pdf", "pptx"]
+    default: ["pdf", "pptx"]
+  - id: composite
+    label: Teacher Body Handling
+    type: select
+    flag: --composite
+    choices: ["auto", "always", "never"]
+    default: auto
+    help: "auto: prefer >=90% out of frame; composite tail frames if needed."
+  - id: fps
+    label: Scan Rate (FPS)
+    type: float
+    flag: --fps
+    default: "1.0"
+    placeholder: "1.0"
+  - id: max_body
+    label: Max Body Ratio
+    type: float
+    flag: --max-body
+    default: "0.10"
+    help: "0.10 = teacher >=90% out of frame."
+  - id: min_slide_sec
+    label: Min Slide Duration (sec)
+    type: float
+    flag: --min-slide-sec
+    default: "5.0"
+  - id: ink_loss
+    label: Ink Loss Reset Threshold
+    type: float
+    flag: --ink-loss
+    default: "0.45"
+    help: "Fraction of static board ink lost outside teacher mask to trigger next slide."
+  - id: repack
+    label: Repack Existing *_slides Folder
+    type: dir
+    flag: --repack
+    placeholder: "(optional: rebuild PDF/PPTX after editing PNGs)"

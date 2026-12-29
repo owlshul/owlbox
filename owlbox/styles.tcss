@@ -1,0 +1,231 @@
+Screen {
+    background: #14171d;
+    color: #e6edf3;
+}
+
+Header {
+    background: #1c2230;
+    color: #7dd3fc;
+}
+
+Footer {
+    background: #1c2230;
+}
+
+#main-layout {
+    height: 1fr;
+    layout: horizontal;
+}
+
+#sidebar {
+    width: 36;
+    min-width: 28;
+    height: 1fr;
+    background: #191e28;
+    border-right: tall #2d3648;
+    padding: 1 1 0 1;
+}
+
+#search-input {
+    margin-bottom: 1;
+    border: tall #334155;
+    background: #11151c;
+}
+
+#nav-list {
+    height: 1fr;
+    background: transparent;
+    border: none;
+}
+
+#nav-list > ListItem {
+    padding: 0 1;
+    margin: 0;
+    color: #cbd5e1;
+}
+
+#nav-list > ListItem.--highlight {
+    background: #243047;
+    color: #f8fafc;
+}
+
+#nav-list > ListItem.section-header {
+    color: #7dd3fc;
+    text-style: bold;
+    padding: 1 1 0 1;
+}
+
+#sidebar-actions {
+    height: auto;
+    layout: horizontal;
+    margin: 1 0;
+}
+
+#sidebar-actions Button {
+    width: 1fr;
+    margin: 0 1 0 0;
+    min-width: 10;
+}
+
+#content-pane {
+    width: 1fr;
+    height: 1fr;
+    padding: 1 2;
+}
+
+#item-header {
+    height: auto;
+    border-bottom: solid #2d3648;
+    padding-bottom: 1;
+    margin-bottom: 1;
+}
+
+#item-title {
+    color: #f8fafc;
+    text-style: bold;
+}
+
+#item-meta {
+    color: #94a3b8;
+    margin-top: 0;
+}
+
+#item-desc {
+    color: #cbd5e1;
+    margin-top: 0;
+}
+
+#tool-form-scroll {
+    height: 1fr;
+    min-height: 8;
+    padding-right: 1;
+}
+
+.field-row {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.field-label {
+    color: #e2e8f0;
+    text-style: bold;
+    margin-bottom: 0;
+}
+
+.field-help {
+    color: #64748b;
+    margin-top: 0;
+}
+
+.multiselect-row {
+    height: auto;
+    layout: horizontal;
+}
+
+.multiselect-row Checkbox {
+    margin-right: 2;
+    background: transparent;
+    border: none;
+}
+
+#cmd-preview {
+    height: auto;
+    max-height: 4;
+    background: #0f131a;
+    color: #a5f3fc;
+    border: solid #2d3648;
+    padding: 0 1;
+    margin: 1 0;
+}
+
+#tool-actions {
+    height: auto;
+    layout: horizontal;
+    margin-bottom: 1;
+}
+
+#tool-actions Button {
+    margin-right: 1;
+}
+
+#output-header {
+    height: auto;
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+#output-log {
+    height: 12;
+    min-height: 6;
+    background: #0d1117;
+    border: solid #2d3648;
+    padding: 0 1;
+}
+
+#script-actions {
+    height: auto;
+    layout: horizontal;
+    margin: 1 0;
+}
+
+#script-actions Button {
+    margin-right: 1;
+}
+
+#script-preview-tabs {
+    height: auto;
+    layout: horizontal;
+    margin-bottom: 1;
+}
+
+#script-preview-tabs Button {
+    margin-right: 1;
+}
+
+#script-preview {
+    height: 1fr;
+    background: #0d1117;
+    border: solid #2d3648;
+    color: #dbeafe;
+}
+
+.hidden {
+    display: none;
+}
+
+ModalScreen {
+    align: center middle;
+    background: rgba(10, 12, 18, 0.78);
+}
+
+#wizard-card {
+    width: 72;
+    height: auto;
+    max-height: 90%;
+    background: #191e28;
+    border: tall #3b82f6;
+    padding: 1 2;
+}
+
+#wizard-title {
+    color: #7dd3fc;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#wizard-buttons {
+    height: auto;
+    layout: horizontal;
+    align-horizontal: right;
+    margin-top: 1;
+}
+
+#wizard-buttons Button {
+    margin-left: 1;
+}
+
+#wizard-code {
+    height: 10;
+    background: #0d1117;
+    border: solid #334155;
+}
